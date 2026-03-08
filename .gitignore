@@ -1,1 +1,22 @@
 public/IMG/background-video.mp4
+
+# Logs y temporales
+logs/*.log
+logs/*.txt
+*.tmp
+*.temp
+
+# Entorno y secretos locales
+.env
+.env.*
+!.env.example
+
+# IDE / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Cachés y artefactos
+*.cache
+*.bak
