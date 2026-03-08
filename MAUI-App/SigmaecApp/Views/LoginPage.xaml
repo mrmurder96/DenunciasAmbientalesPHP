@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SigmaecApp.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:SigmaecApp.ViewModels"
+    x:DataType="viewmodels:LoginViewModel"
+    Title="Iniciar Sesión - Agencias"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="30" Padding="30">
+            
+            <!-- Header -->
+            <VerticalStackLayout Spacing="15" Margin="0,20,0,0">
+                <Image Source="sigmaec_logo.png" 
+                       HeightRequest="100" 
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center" />
+                
+                <Label Text="Acceso para Agencias"
+                       Style="{StaticResource TitleLabelStyle}"
+                       HorizontalOptions="Center" />
+                
+                <Label Text="Ingresa tus credenciales para acceder"
+                       Style="{StaticResource SubtitleLabelStyle}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- Formulario de Login -->
+            <Frame Style="{StaticResource CardStyle}" Padding="25">
+                <VerticalStackLayout Spacing="20">
+                    
+                    <!-- Usuario -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Usuario" Style="{StaticResource LabelStyle}" />
+                        <Entry Text="{Binding Usuario}"
+                               Placeholder="Ingresa tu usuario"
+                               Style="{StaticResource EntryStyle}"
+                               ReturnType="Next" />
+                        <Label Text="{Binding UsuarioError}"
+                               Style="{StaticResource ErrorLabelStyle}"
+                               IsVisible="{Binding HasUsuarioError}" />
+                    </VerticalStackLayout>
+
+                    <!-- Contraseña -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Contraseña" Style="{StaticResource LabelStyle}" />
+                        <Entry Text="{Binding Contrasena}"
+                               Placeholder="Ingresa tu contraseña"
+                               IsPassword="True"
+                               Style="{StaticResource EntryStyle}"
+                               ReturnType="Done" />
+                        <Label Text="{Binding ContrasenaError}"
+                               Style="{StaticResource ErrorLabelStyle}"
+                               IsVisible="{Binding HasContrasenaError}" />
+                    </VerticalStackLayout>
+
+                    <!-- Recordar sesión -->
+                    <HorizontalStackLayout Spacing="10">
+                        <CheckBox IsChecked="{Binding RecordarSesion}" 
+                                  Color="{StaticResource Primary}" />
+                        <Label Text="Recordar mi sesión"
+                               Style="{StaticResource BodyLabelStyle}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <!-- Botón de Login -->
+                    <Button Text="Iniciar Sesión"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding CanLogin}" />
+
+                    <!-- Loading indicator -->
+                    <ActivityIndicator IsVisible="{Binding IsBusy}"
+                                      IsRunning="{Binding IsBusy}"
+                                      Color="{StaticResource Primary}" />
+
+                    <!-- Mensaje de error general -->
+                    <Label Text="{Binding ErrorMessage}"
+                           Style="{StaticResource ErrorLabelStyle}"
+                           IsVisible="{Binding HasError}"
+                           HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Divisor -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                <BoxView BackgroundColor="{StaticResource Gray300}" 
+                         HeightRequest="1" 
+                         HorizontalOptions="FillAndExpand" 
+                         VerticalOptions="Center" />
+                <Label Text="O" 
+                       Style="{StaticResource BodyLabelStyle}" 
+                       Margin="15,0" 
+                       VerticalOptions="Center" />
+                <BoxView BackgroundColor="{StaticResource Gray300}" 
+                         HeightRequest="1" 
+                         HorizontalOptions="FillAndExpand" 
+                         VerticalOptions="Center" />
+            </StackLayout>
+
+            <!-- Enlaces adicionales -->
+            <VerticalStackLayout Spacing="10">
+                <Button Text="¿Olvidaste tu contraseña?"
+                        Style="{StaticResource TextButtonStyle}"
+                        Command="{Binding OlvidoContrasenaCommand}" />
+                
+                <Button Text="← Volver al inicio"
+                        Style="{StaticResource TextButtonStyle}"
+                        Command="{Binding VolverInicioCommand}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

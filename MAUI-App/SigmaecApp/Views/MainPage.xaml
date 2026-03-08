@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SigmaecApp.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:SigmaecApp.ViewModels"
+    x:DataType="viewmodels:MainViewModel"
+    Title="SIGMAEC - Sistema de Gestión Ambiental"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <!-- Header con logo y título -->
+            <Frame Style="{StaticResource CardStyle}" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Image Source="sigmaec_logo.png" 
+                           HeightRequest="80" 
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center" />
+                    
+                    <Label Text="Sistema de Gestión de Monitoreo Ambiental y Control"
+                           Style="{StaticResource TitleLabelStyle}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                    
+                    <Label Text="Protegiendo nuestro medio ambiente"
+                           Style="{StaticResource SubtitleLabelStyle}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Estadísticas principales -->
+            <Frame Style="{StaticResource CardStyle}" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Estadísticas en Tiempo Real"
+                           Style="{StaticResource HeadingLabelStyle}" />
+                    
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*" RowSpacing="10" ColumnSpacing="10">
+                        
+                        <!-- Denuncias Registradas -->
+                        <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource StatsCardStyle}">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding TotalDenuncias}"
+                                       Style="{StaticResource StatsNumberStyle}" />
+                                <Label Text="Denuncias Registradas"
+                                       Style="{StaticResource StatsLabelStyle}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        
+                        <!-- En Proceso -->
+                        <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource StatsCardStyle}">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding DenunciasEnProceso}"
+                                       Style="{StaticResource StatsNumberStyle}" />
+                                <Label Text="En Proceso"
+                                       Style="{StaticResource StatsLabelStyle}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        
+                        <!-- Resueltas -->
+                        <Frame Grid.Row="0" Grid.Column="2" Style="{StaticResource StatsCardStyle}">
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="{Binding DenunciasResueltas}"
+                                       Style="{StaticResource StatsNumberStyle}" />
+                                <Label Text="Resueltas"
+                                       Style="{StaticResource StatsLabelStyle}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                        
+                        <!-- Tiempo Promedio -->
+                        <Frame Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource StatsCardStyle}">
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <Label Text="⏱️" FontSize="24" />
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding TiempoPromedioResolucion}"
+                                           Style="{StaticResource StatsNumberStyle}" />
+                                    <Label Text="Tiempo Promedio de Resolución"
+                                           Style="{StaticResource StatsLabelStyle}" />
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Opciones principales para usuarios públicos -->
+            <Frame Style="{StaticResource CardStyle}" Padding="20">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="¿Qué deseas hacer?"
+                           Style="{StaticResource HeadingLabelStyle}" />
+                    
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="15" ColumnSpacing="15">
+                        
+                        <!-- Nueva Denuncia -->
+                        <Button Grid.Row="0" Grid.Column="0"
+                                Text="📝 Nueva Denuncia"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding NuevaDenunciaCommand}" />
+                        
+                        <!-- Consultar Denuncia -->
+                        <Button Grid.Row="0" Grid.Column="1"
+                                Text="🔍 Consultar Denuncia"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding ConsultarDenunciaCommand}" />
+                        
+                        <!-- Información General -->
+                        <Button Grid.Row="1" Grid.Column="0"
+                                Text="ℹ️ Información"
+                                Style="{StaticResource OutlineButtonStyle}"
+                                Command="{Binding InformacionCommand}" />
+                        
+                        <!-- Mapa de Denuncias -->
+                        <Button Grid.Row="1" Grid.Column="1"
+                                Text="🗺️ Ver Mapa"
+                                Style="{StaticResource OutlineButtonStyle}"
+                                Command="{Binding VerMapaCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Acceso para agencias -->
+            <Frame Style="{StaticResource CardStyle}" Padding="20" BackgroundColor="{StaticResource SurfaceVariant}">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Acceso para Agencias"
+                           Style="{StaticResource HeadingLabelStyle}"
+                           TextColor="{StaticResource Primary}" />
+                    
+                    <Label Text="Si eres parte de una agencia responsable, ingresa con tus credenciales"
+                           Style="{StaticResource BodyLabelStyle}"
+                           HorizontalTextAlignment="Center" />
+                    
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Button Text="Iniciar Sesión"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding LoginCommand}" />
+                        
+                        <Button Text="Escanear QR"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding ScanQRCommand}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Información de contacto -->
+            <Frame Style="{StaticResource CardStyle}" Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Contacto y Soporte"
+                           Style="{StaticResource HeadingLabelStyle}" />
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📧" FontSize="18" />
+                        <Label Text="soporte@sigmaec.gob.ec"
+                               Style="{StaticResource BodyLabelStyle}" />
+                    </HorizontalStackLayout>
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📞" FontSize="18" />
+                        <Label Text="1800-AMBIENTE (1800-262-436)"
+                               Style="{StaticResource BodyLabelStyle}" />
+                    </HorizontalStackLayout>
+                    
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🌐" FontSize="18" />
+                        <Label Text="www.sigmaec.gob.ec"
+                               Style="{StaticResource BodyLabelStyle}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Loading indicator -->
+            <ActivityIndicator IsVisible="{Binding IsBusy}"
+                              IsRunning="{Binding IsBusy}"
+                              Color="{StaticResource Primary}"
+                              VerticalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

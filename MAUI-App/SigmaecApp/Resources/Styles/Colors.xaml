@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ================================================== -->
+    <!-- SIGMAEC - COLORES PRINCIPALES -->
+    <!-- ================================================== -->
+    
+    <!-- Colores Primarios -->
+    <Color x:Key="Primary">#2E7D32</Color>          <!-- Verde Bosque -->
+    <Color x:Key="PrimaryDark">#1B5E20</Color>      <!-- Verde Bosque Oscuro -->
+    <Color x:Key="PrimaryLight">#4CAF50</Color>     <!-- Verde Claro -->
+    
+    <!-- Colores Secundarios -->
+    <Color x:Key="Secondary">#4CAF50</Color>        <!-- Verde Naturaleza -->
+    <Color x:Key="SecondaryDark">#388E3C</Color>    <!-- Verde Naturaleza Oscuro -->
+    <Color x:Key="SecondaryLight">#81C784</Color>   <!-- Verde Naturaleza Claro -->
+    
+    <!-- Color de Acento -->
+    <Color x:Key="Accent">#FFC107</Color>           <!-- Amber/Alerta -->
+    <Color x:Key="AccentDark">#FF8F00</Color>       <!-- Amber Oscuro -->
+    <Color x:Key="AccentLight">#FFECB3</Color>      <!-- Amber Claro -->
+    
+    <!-- Colores de Estado -->
+    <Color x:Key="Success">#4CAF50</Color>          <!-- Verde Éxito -->
+    <Color x:Key="Warning">#FF9800</Color>          <!-- Naranja Advertencia -->
+    <Color x:Key="Error">#F44336</Color>            <!-- Rojo Error -->
+    <Color x:Key="Info">#2196F3</Color>             <!-- Azul Información -->
+    
+    <!-- Colores de Fondo -->
+    <Color x:Key="Background">#F5F5F5</Color>       <!-- Gris Claro -->
+    <Color x:Key="Surface">#FFFFFF</Color>          <!-- Blanco -->
+    <Color x:Key="CardBackground">#FAFAFA</Color>   <!-- Gris Muy Claro -->
+    
+    <!-- Colores de Texto -->
+    <Color x:Key="TextPrimary">#212121</Color>      <!-- Casi Negro -->
+    <Color x:Key="TextSecondary">#757575</Color>    <!-- Gris Medio -->
+    <Color x:Key="TextDisabled">#BDBDBD</Color>     <!-- Gris Claro -->
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>    <!-- Blanco sobre Primario -->
+    <Color x:Key="TextOnSurface">#212121</Color>    <!-- Negro sobre Superficie -->
+    
+    <!-- Colores de Dividers y Borders -->
+    <Color x:Key="Divider">#E0E0E0</Color>          <!-- Gris Divider -->
+    <Color x:Key="Border">#BDBDBD</Color>           <!-- Gris Border -->
+    <Color x:Key="BorderLight">#E8E8E8</Color>      <!-- Gris Border Claro -->
+    
+    <!-- Estados de Denuncia -->
+    <Color x:Key="StatusPending">#FF9800</Color>    <!-- Pendiente - Naranja -->
+    <Color x:Key="StatusInProgress">#2196F3</Color> <!-- En Proceso - Azul -->
+    <Color x:Key="StatusResolved">#4CAF50</Color>   <!-- Resuelto - Verde -->
+    <Color x:Key="StatusClosed">#757575</Color>     <!-- Cerrado - Gris -->
+    
+    <!-- Colores de Categorías -->
+    <Color x:Key="CategoryEnvironmental">#4CAF50</Color>    <!-- Ambiental - Verde -->
+    <Color x:Key="CategoryCorruption">#F44336</Color>       <!-- Corrupción - Rojo -->
+    <Color x:Key="CategorySocial">#2196F3</Color>           <!-- Social - Azul -->
+    <Color x:Key="CategoryInfrastructure">#FF9800</Color>   <!-- Infraestructura - Naranja -->
+    
+    <!-- ================================================== -->
+    <!-- SIGMAEC - ESTILOS DE TEXTO -->
+    <!-- ================================================== -->
+    
+    <!-- Títulos -->
+    <Style x:Key="TitleLargeStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoBold" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+    
+    <Style x:Key="TitleMediumStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoBold" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+    
+    <Style x:Key="TitleSmallStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+    
+    <!-- Subtítulos -->
+    <Style x:Key="SubtitleStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+    
+    <!-- Texto del Cuerpo -->
+    <Style x:Key="BodyLargeStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+    
+    <Style x:Key="BodyMediumStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+    
+    <Style x:Key="BodySmallStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoLight" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+    
+    <!-- Captions -->
+    <Style x:Key="CaptionStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoLight" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+    
+    <!-- Texto de Botones -->
+    <Style x:Key="ButtonTextStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource TextOnPrimary}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+    
+    <!-- ================================================== -->
+    <!-- SIGMAEC - ESTILOS DE BOTONES -->
+    <!-- ================================================== -->
+    
+    <!-- Botón Primario -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+        <Setter Property="TextColor" Value="{StaticResource TextOnPrimary}" />
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Shadow">
+            <Shadow Brush="{StaticResource Primary}" Opacity="0.3" Radius="4" Offset="0,2" />
+        </Setter>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource TextDisabled}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryDark}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    
+    <!-- Botón Secundario -->
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource Primary}" />
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="BorderColor" Value="{StaticResource Primary}" />
+        <Setter Property="BorderWidth" Value="2" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="TextColor" Value="{StaticResource TextDisabled}" />
+                            <Setter Property="BorderColor" Value="{StaticResource TextDisabled}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryLight}" />
+                            <Setter Property="Opacity" Value="0.1" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    
+    <!-- Botón de Acción Flotante -->
+    <Style x:Key="FABStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="FontFamily" Value="MaterialIconsRegular" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="WidthRequest" Value="56" />
+        <Setter Property="HeightRequest" Value="56" />
+        <Setter Property="CornerRadius" Value="28" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Opacity="0.3" Radius="6" Offset="0,3" />
+        </Setter>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentDark}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    
+    <!-- ================================================== -->
+    <!-- SIGMAEC - ESTILOS DE ENTRADA -->
+    <!-- ================================================== -->
+    
+    <!-- Entry Base -->
+    <Style x:Key="BaseEntryStyle" TargetType="Entry">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Focused">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource Background}" />
+                            <Setter Property="TextColor" Value="{StaticResource TextDisabled}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    
+    <!-- Editor para texto largo -->
+    <Style x:Key="BaseEditorStyle" TargetType="Editor">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="MinimumHeightRequest" Value="120" />
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+    
+    <!-- Picker Base -->
+    <Style x:Key="BasePickerStyle" TargetType="Picker">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+        <Setter Property="TitleColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+    
+    <!-- ================================================== -->
+    <!-- SIGMAEC - ESTILOS DE TARJETAS -->
+    <!-- ================================================== -->
+    
+    <!-- Tarjeta Base -->
+    <Style x:Key="BaseCardStyle" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+        <Setter Property="BorderColor" Value="{StaticResource BorderLight}" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="HasShadow" Value="True" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Opacity="0.1" Radius="4" Offset="0,2" />
+        </Setter>
+    </Style>
+    
+    <!-- Tarjeta de Denuncia -->
+    <Style x:Key="DenunciaCardStyle" TargetType="Frame" BasedOn="{StaticResource BaseCardStyle}">
+        <Setter Property="Margin" Value="16,8" />
+        <Setter Property="Padding" Value="16,12" />
+    </Style>
+    
+    <!-- Tarjeta de Estadísticas -->
+    <Style x:Key="StatsCardStyle" TargetType="Frame" BasedOn="{StaticResource BaseCardStyle}">
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+    </Style>
+    
+    <!-- ================================================== -->
+    <!-- SIGMAEC - ESTILOS DE LAYOUT -->
+    <!-- ================================================== -->
+    
+    <!-- Contenedor Principal -->
+    <Style x:Key="MainContainerStyle" TargetType="StackLayout">
+        <Setter Property="BackgroundColor" Value="{StaticResource Background}" />
+        <Setter Property="Spacing" Value="0" />
+    </Style>
+    
+    <!-- Contenedor de Formulario -->
+    <Style x:Key="FormContainerStyle" TargetType="StackLayout">
+        <Setter Property="Spacing" Value="8" />
+        <Setter Property="Margin" Value="0,16" />
+    </Style>
+    
+    <!-- Header de Página -->
+    <Style x:Key="PageHeaderStyle" TargetType="Grid">
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+        <Setter Property="Padding" Value="16,20,16,16" />
+        <Setter Property="RowDefinitions" Value="Auto,Auto" />
+    </Style>
+    
+    <!-- ================================================== -->
+    <!-- SIGMAEC - ESTILOS ESPECÍFICOS -->
+    <!-- ================================================== -->
+    
+    <!-- Badge de Estado -->
+    <Style x:Key="StatusBadgeStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{StaticResource TextOnPrimary}" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Margin" Value="0,4" />
+    </Style>
+    
+    <!-- Icono de Categoría -->
+    <Style x:Key="CategoryIconStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="MaterialIconsRegular" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="HeightRequest" Value="40" />
+    </Style>
+    
+    <!-- Separador -->
+    <Style x:Key="DividerStyle" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource Divider}" />
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+        <Setter Property="Margin" Value="16,8" />
+    </Style>
+    
+    <!-- Loading Indicator -->
+    <Style x:Key="LoadingIndicatorStyle" TargetType="ActivityIndicator">
+        <Setter Property="Color" Value="{StaticResource Primary}" />
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+</ResourceDictionary>

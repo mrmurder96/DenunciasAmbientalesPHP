@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="SigmaecApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SigmaecApp.Views"
+    Title="SIGMAEC"
+    BackgroundColor="{StaticResource Primary}">
+
+    <!-- Define las rutas de navegación -->
+    <Shell.Resources>
+        <Style x:Key="BaseShellItemStyle" TargetType="ShellItem">
+            <Setter Property="Shell.BackgroundColor" Value="{StaticResource Primary}" />
+            <Setter Property="Shell.ForegroundColor" Value="{StaticResource White}" />
+            <Setter Property="Shell.TitleColor" Value="{StaticResource White}" />
+        </Style>
+        
+        <Style x:Key="BaseShellSectionStyle" TargetType="ShellSection">
+            <Setter Property="Shell.BackgroundColor" Value="{StaticResource Primary}" />
+            <Setter Property="Shell.ForegroundColor" Value="{StaticResource White}" />
+        </Style>
+    </Shell.Resources>
+
+    <!-- Configuración para usuarios NO autenticados -->
+    <ShellItem x:Name="PublicSection" Route="public" Style="{StaticResource BaseShellItemStyle}">
+        <Tab Title="Inicio" Icon="home_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+        </Tab>
+        <Tab Title="Nueva Denuncia" Icon="add_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:NuevaDenunciaPage}" />
+        </Tab>
+        <Tab Title="Consultar" Icon="search_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:ConsultaDenunciaPage}" />
+        </Tab>
+        <Tab Title="Información" Icon="info_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:InformacionPage}" />
+        </Tab>
+    </ShellItem>
+
+    <!-- Configuración para agencias AUTENTICADAS -->
+    <ShellItem x:Name="AgencySection" Route="agency" Style="{StaticResource BaseShellItemStyle}" IsVisible="False">
+        <Tab Title="Dashboard" Icon="dashboard_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:DashboardPage}" />
+        </Tab>
+        <Tab Title="Denuncias" Icon="list_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:DenunciasListPage}" />
+        </Tab>
+        <Tab Title="Reportes" Icon="chart_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:ReportesPage}" />
+        </Tab>
+        <Tab Title="Perfil" Icon="profile_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:PerfilPage}" />
+        </Tab>
+    </ShellItem>
+
+</Shell>
